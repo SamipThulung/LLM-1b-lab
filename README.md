@@ -227,8 +227,8 @@ The maths for FlashAttention2 and GRPO, PPO are presented as pdf inside the dire
 
 ```cmd
 python -m pip install -U huggingface_hub
-
 python -m pip install -U pip
+python -m pip install --ignore-installed PyJWT
 python -m pip install vllm openai
 
 mkdir -p vllm_serving_10/models
@@ -263,6 +263,69 @@ curl http://localhost:8000/v1/chat/completions \
             "enable_thinking": false
         }
     }'
+
+python -m vllm_serving_10.web_gardio
+ss -ltnp '( sport = :7860 )'
+kill -9 5316
+nohup python app.py > gradio.log 2>&1 &
+```
+9. Benchmarking.
+```text
+Concurrent requests: 1
+Wall time: 19.73s
+Mean TTFT: 6.36s
+Mean E2E: 19.73s
+Output throughput: 13.0 tokens/s
+Requests/s: 0.05
+
+Concurrent requests: 2
+Wall time: 15.43s
+Mean TTFT: 1.98s
+Mean E2E: 15.43s
+Output throughput: 33.2 tokens/s
+Requests/s: 0.13
+
+Concurrent requests: 5
+Wall time: 15.64s
+Mean TTFT: 2.08s
+Mean E2E: 15.63s
+Output throughput: 81.9 tokens/s
+Requests/s: 0.32
+
+Concurrent requests: 10
+Wall time: 13.77s
+Mean TTFT: 0.16s
+Mean E2E: 13.75s
+Output throughput: 185.8 tokens/s
+Requests/s: 0.73
+
+Concurrent requests: 20
+Wall time: 13.78s
+Mean TTFT: 0.19s
+Mean E2E: 13.71s
+Output throughput: 371.7 tokens/s
+Requests/s: 1.45
+
+Concurrent requests: 30
+Wall time: 14.66s
+Mean TTFT: 0.23s
+Mean E2E: 14.61s
+Output throughput: 523.8 tokens/s
+Requests/s: 2.05
+
+Concurrent requests: 40
+Wall time: 15.37s
+Mean TTFT: 0.26s
+Mean E2E: 15.31s
+Output throughput: 666.0 tokens/s
+Requests/s: 2.60
+
+Concurrent requests: 50
+Wall time: 15.76s
+Mean TTFT: 0.33s
+Mean E2E: 15.68s
+Output throughput: 812.4 tokens/s
+Requests/s: 3.17
 ```
 
 
