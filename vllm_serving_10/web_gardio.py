@@ -46,7 +46,7 @@ demo = gr.ChatInterface(
     title="Qwen 14B | vLLM - Samip Rai",
     description="Live LLM inference",
     examples=[
-        "Explain PagedAttention.",
+        "PagedAttention の仕組みと、",
         "Write a Python binary search.",
         "What is continuous batching?"
     ], 

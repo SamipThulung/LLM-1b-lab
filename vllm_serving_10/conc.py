@@ -70,7 +70,7 @@ async def benchmark(concurrency):
 
 
 async def main():
-    for n in [20, 30, 40, 50]:
+    for n in [100, 150, 200, 250]:
         await benchmark(n)
 
 asyncio.run(main())

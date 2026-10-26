@@ -81,6 +81,12 @@ Using distributed training on 2 A40 or 2 L4
 
 # vLLM serving
 1. Qwen14B bfloat16
+```text
+(APIServer pid=959) INFO 10-26 08:19:10 [loggers.py:335] Engine 000: Avg prompt throughput: 299.6 tokens/s, Avg generation throughput: 2272.9 tokens/s, Running: 250 reqs, Waiting: 0 reqs, GPU KV cache usage: 35.8%, Prefix cache hit rate: 51.6%
+(APIServer pid=959) INFO 10-26 08:19:20 [loggers.py:335] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 2668.7 tokens/s, Running: 250 reqs, Waiting: 0 reqs, GPU KV cache usage: 77.6%, Prefix cache hit rate: 51.6%
+(APIServer pid=959) INFO 10-26 08:19:30 [loggers.py:335] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 1795.9 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%, Prefix cache hit rate: 51.6%
+(APIServer pid=959) INFO 10-26 08:19:40 [loggers.py:335] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 0.0 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%, Prefix cache hit rate: 51.6%
+```
 
 
 # Appendix
@@ -326,6 +332,34 @@ Mean TTFT: 0.33s
 Mean E2E: 15.68s
 Output throughput: 812.4 tokens/s
 Requests/s: 3.17
+
+Concurrent requests: 100
+Wall time: 16.91s
+Mean TTFT: 0.63s
+Mean E2E: 16.76s
+Output throughput: 1513.9 tokens/s
+Requests/s: 5.91
+
+Concurrent requests: 150
+Wall time: 21.11s
+Mean TTFT: 0.82s
+Mean E2E: 20.86s
+Output throughput: 1819.3 tokens/s
+Requests/s: 7.11
+
+Concurrent requests: 200
+Wall time: 24.31s
+Mean TTFT: 0.97s
+Mean E2E: 24.02s
+Output throughput: 2106.4 tokens/s
+Requests/s: 8.23
+
+Concurrent requests: 250
+Wall time: 25.79s
+Mean TTFT: 1.14s
+Mean E2E: 25.38s
+Output throughput: 2481.7 tokens/s
+Requests/s: 9.69
 ```
 
 
