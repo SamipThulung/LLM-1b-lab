@@ -24,6 +24,36 @@ A hands-on, modular repo to pretraining, scaling, and aligning a 1B LLM model fr
 	<img src="assets/grpo_loss.png" width="60%">
 </p>
 
+## Training Experiments
+
+Experiments with custom decoder-only transformer architectures using standard training, PyTorch FSDP, and Megatron.
+<p align="center">
+	<img src="assets/transformer_training.png" width="60%">
+</p>
+The figure summarizes recorded training losses and gradient norms across model sizes and checkpoints. Baseline, FSDP, and Megatron experiments are presented separately because their training budgets and configurations differ.
+
+## Qwen 14B — vLLM Inference Benchmark
+Benchmarking Qwen 14B (BF16) on a single NVIDIA A40 GPU using vLLM to evaluate inference throughput, latency, and concurrency scaling.
+
+Configuration: NVIDIA A40 (48 GB) · Qwen 14B · BF16 · vLLM · 1 GPU
+<p align="center">
+	<img src="assets/a40_benchmark_dashboard.png" width="60%">
+</p>
+###Results
+```textPeak 
+measured throughput: 2,481.7 output tokens/s at 250 concurrent requests.
+Request throughput: 9.69 requests/s at 250 concurrent requests.
+Time to first token (TTFT): 1.14 s at 250 concurrent requests.
+Mean end-to-end latency: 25.38 s at 250 concurrent requests.
+vLLM engine: Peak sampled generation throughput of 2,668.7 tokens/s, with 250 running requests and no waiting requests at the sampled point.
+```
+
+###Observations
+
+Aggregate throughput increased with concurrency, while per-request latency increased at higher workloads. The benchmark demonstrates the tradeoff between GPU utilization, request concurrency, and response latency.
+
+Results are specific to the tested workload. Sustained production capacity and p95/p99 latency were not measured.
+
 # Generation Results
 
 1. Base model output. Language Flow, Understanding structure and creating base knowledge
