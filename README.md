@@ -13,7 +13,7 @@ A hands-on, modular repo to pretraining, scaling, and aligning a 1B LLM model fr
 9. vLLM serving
 ```
 # Follow up:
-Follow up for this project is the reasoning with single/multi-step sft, grpo and agent tool calling is inside the repo below.
+Follow up for this project is the reasoning with single/multi-step sft, grpo and agent tool calling on Telecom Dataset is inside the repo below. 
 
 CHECK OUT for latest update @
 https://github.com/SamipThulung/ReasoningPostTraining.git
